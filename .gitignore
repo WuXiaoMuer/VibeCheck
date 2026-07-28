@@ -1,0 +1,9 @@
+# VibeCheck — Code Review Prompt Template
+*.pyc
+__pycache__/
+node_modules/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

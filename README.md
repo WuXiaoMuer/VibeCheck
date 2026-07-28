@@ -1,2 +1,87 @@
-# VibeCheck
-VibeCheck
+# VibeCheck 🔍
+
+**VibeCheck** 是一个代码审查提示词模板，可配合任何 AI 工具使用。它能自动扫描多语言代码中的语法错误、逻辑漏洞、安全隐患、风格问题、重复代码和性能瓶颈，并输出分级修复报告。
+
+## 使用方法
+
+将 [`skill/SKILL.md`](skill/SKILL.md) 的内容作为 System Prompt 提供给 AI，然后粘贴代码即可。
+
+```
+/vibe
+粘贴你的代码...
+```
+
+或者直接：
+
+```
+检查这段代码
+粘贴你的代码...
+```
+
+## 支持的语言
+
+| 语言 | 检查重点 |
+|------|---------|
+| **Python** | PEP 8、类型提示、裸 except、可变默认参数 |
+| **JavaScript / TypeScript** | ESLint 规范、`===`、未处理 Promise、`any` 滥用 |
+| **Go** | `gofmt`、err 处理、goroutine 泄漏 |
+| **Rust** | `unsafe`、`unwrap`、生命周期、所有权 |
+| **Solidity** | 重入攻击、未检查调用、整数溢出、`tx.origin` |
+
+## 报告格式
+
+```
+🔍 审查概览 → 语言 / 行数 / 评分 / 问题统计
+🔴 严重问题 → 安全漏洞 / 逻辑错误（行号 + 修复方案）
+🟡 警告     → 命名 / 风格 / 可读性（行号 + 修复方案）
+🔵 优化建议 → 性能 / 简化 / 最佳实践（行号 + 修复方案）
+✅ 修复后代码（可选）
+```
+
+## 快速命令
+
+| 触发 | 功能 |
+|------|------|
+| `/vibe` | 完整审查 |
+| `/vibe security` | 仅安全问题 |
+| `/vibe perf` | 仅性能问题 |
+| `/vibe fix` | 自动输出修复代码 |
+| `/vibe rate` | 仅输出评分 |
+
+## 项目结构
+
+```
+VibeCheck/
+├── README.md              # 项目说明
+├── skill/
+│   └── SKILL.md           # 审查提示词模板（核心）
+├── examples/              # 测试用例
+│   ├── bad-python.py      # 有问题的 Python 代码
+│   ├── bad-js.js          # 有问题的 JS 代码
+│   ├── bad-solidity.sol   # 有问题的 Solidity 代码
+│   └── clean-code.py      # 干净代码示例
+└── .gitignore
+```
+
+## 预览效果
+
+将 [`skill/SKILL.md`](skill/SKILL.md) 作为 System Prompt 提供给 AI，然后粘贴 `examples/bad-python.py` 的内容，输出效果：
+
+```
+## 🔍 审查概览
+- **语言**：Python
+- **行数**：42
+- **评分**：4/10
+- 🔴 严重问题：2 处 | 🟡 警告：3 处 | 🔵 建议：1 处
+```
+
+## 使用场景
+
+- **Code Review** — 提交 PR 前快速自检
+- **学习辅助** — 检查自己写的代码质量
+- **安全审计** — 发现潜在的安全漏洞
+- **入职培训** — 帮助新人建立代码规范意识
+
+## 许可
+
+MIT License
