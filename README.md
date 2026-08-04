@@ -22,11 +22,15 @@
 
 | 语言 | 检查重点 |
 |------|---------|
-| **Python** | PEP 8、类型提示、裸 except、可变默认参数 |
-| **JavaScript / TypeScript** | ESLint 规范、`===`、未处理 Promise、`any` 滥用 |
-| **Go** | `gofmt`、err 处理、goroutine 泄漏 |
-| **Rust** | `unsafe`、`unwrap`、生命周期、所有权 |
+| **Python** | PEP 8、类型提示、裸 except、可变默认参数、危险函数（`eval`/`pickle` 等） |
+| **JavaScript / TypeScript** | ESLint 规范、`===`、未处理 Promise、`any` 滥用、XSS |
+| **Go** | `gofmt`、err 处理、goroutine/channel 泄漏 |
+| **Rust** | `unsafe`、`unwrap`、生命周期、所有权、panic 路径 |
 | **Solidity** | 重入攻击、未检查调用、整数溢出、`tx.origin` |
+| **Java / C#** | 资源释放、空指针、并发、字符串拼接 |
+| **C / C++** | 缓冲区溢出、内存管理、未定义行为 |
+| **Ruby / PHP** | 注入、XSS、弱类型比较、参数校验 |
+| **Bash / SQL** | 命令注入、word splitting、N+1 查询、缺失索引 |
 
 ## 报告格式
 
@@ -47,6 +51,9 @@
 | `/vibe perf` | 仅性能问题 |
 | `/vibe fix` | 自动输出修复代码 |
 | `/vibe rate` | 仅输出评分 |
+| `/vibe full` | 完整审查 + 输出修复后完整代码 |
+| `/vibe diff` | 只审查 diff / PR 的变更行 |
+| `/vibe explain` | 只解释代码，不做审查 |
 
 ## 项目结构
 
@@ -71,7 +78,7 @@ VibeCheck/
 ## 🔍 审查概览
 - **语言**：Python
 - **行数**：42
-- **评分**：4/10
+- **评分**：3/10（2.5/10）
 - 🔴 严重问题：2 处 | 🟡 警告：3 处 | 🔵 建议：1 处
 ```
 
