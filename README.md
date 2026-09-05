@@ -28,9 +28,17 @@
 | **Rust** | `unsafe`、`unwrap`、生命周期、所有权、panic 路径 |
 | **Solidity** | 重入攻击、未检查调用、整数溢出、`tx.origin` |
 | **Java / C#** | 资源释放、空指针、并发、字符串拼接 |
+| **Kotlin** | 空安全破坏（`!!`）、协程泄漏、`GlobalScope` / `runBlocking` |
+| **Swift / Objective-C** | 强制解包、`try!`、Block/闭包循环引用、内存管理 |
+| **Dart / Flutter** | 未 await 的 Future、setState after dispose、Controller 未 dispose |
+| **Scala** | `Option`/`null` 混用、可变集合、Future 失败未处理 |
+| **Lua** | 全局变量污染、`nil`/`#` 语义陷阱、未 `pcall` |
+| **R** | 向量化替代循环、因子陷阱、rbind 循环性能 |
 | **C / C++** | 缓冲区溢出、内存管理、未定义行为 |
 | **Ruby / PHP** | 注入、XSS、弱类型比较、参数校验 |
 | **Bash / SQL** | 命令注入、word splitting、N+1 查询、缺失索引 |
+
+> 未列出的语言也可审查：skill 内置"通用跨语言检查项"兜底规则（ReDoS、浮点算钱、时区、敏感信息泄漏、off-by-one 等），会按该语言官方风格指南审查而不是拒绝。
 
 ## 报告格式
 
